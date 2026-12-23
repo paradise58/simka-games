@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.simonka.partygames",
+      "sha256_cert_fingerprints": [
+        "F4:64:15:09:69:5F:4B:CB:41:50:A5:29:AD:39:D1:0D:B0:58:71:09:27:FE:F0:BC:40:28:F8:6E:80:06:FE:0B"
+      ]
+    }
+  }
+]

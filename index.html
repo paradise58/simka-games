@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Симонка и Ко</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme:light dark; --bg:#F4EFE8; --ink:#1C1A17; --dim:#6A645B; --main:#FF5A3C; --on:#fff; --line:#D8432A; --top:#1FC3B8; --top2:#5FE0D3; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121116; --ink:#F1ECE4; --dim:#A9A29A; --main:#FF6E50; --on:#1B0D08; --line:#FF8A70; --top:#0E7F78; --top2:#0B4F4B; } }
+  @font-face { font-family:Manrope; src:url(manrope-400.woff) format("woff"); font-weight:400; font-display:swap; }
+  @font-face { font-family:Manrope; src:url(manrope-500.woff) format("woff"); font-weight:500; font-display:swap; }
+  * { box-sizing:border-box; margin:0; }
+  body { min-height:100vh; min-height:100dvh; background:var(--bg); color:var(--ink); font:400 16px/1.45 Manrope, system-ui, sans-serif; }
+  .top { height:150px; background:linear-gradient(var(--top), var(--top2)); border-radius:0 0 32px 32px; }
+  main { max-width:420px; margin:-62px auto 0; padding:0 24px 32px; text-align:center; }
+  img { width:104px; height:104px; border-radius:26px; border:3px solid #fff; }
+  h1 { font-size:26px; line-height:1.2; font-weight:500; margin-top:18px; text-wrap:balance; }
+  p { color:var(--dim); margin-top:10px; text-wrap:pretty; }
+  a { display:grid; place-items:center; min-height:54px; margin-top:12px; border-radius:27px; text-decoration:none; font-weight:500; }
+  .fill { margin-top:24px; background:var(--main); color:var(--on); }
+  .out { border:2px solid var(--main); color:var(--line); }
+  [hidden] { display:none; }
+</style>
+</head>
+<body>
+<div class="top"></div>
+<main>
+  <img src="icon.png" width="104" height="104" alt="">
+  <h1 id="title">Симонка и Ко</h1>
+  <p id="text">Игры для компании: «Шпион» и «Мест нет».</p>
+  <a id="store" class="fill" href="https://www.rustore.ru/catalog/app/com.simonka.partygames">Поставить из RuStore</a>
+  <a id="card" class="out" hidden>Открыть карту</a>
+</main>
+<script>
+  // Личный код стоит после # и на сайт не уходит: браузер эту часть адреса не отправляет. Формат —
+  // docs/features/spy/qr/contract.md, страница — docs/architecture/code-page.md.
+  const byId = (id) => document.getElementById(id);
+  const show = () => {
+    const code = location.hash.slice(1);
+    // Только знаки кода: лишнее в адресе не должно попасть в намерение Android.
+    const ours = /^[0-9A-Z$*+\-./:]{6,}$/.test(code);
+    // Первые знаки — метка игры.
+    const game = { '+MB': 'Шпиона', '5NB': 'Мест нет' }[code.slice(0, 3)];
+    // iPad называет себя Mac, выдаёт его сенсорный экран.
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    if (ios) {
+      byId('title').textContent = 'На iPhone игры пока нет';
+      byId('text').textContent = 'Играть всё равно можно: скажи ведущему, что ты без телефона, и посмотри карту на общем.';
+      byId('store').hidden = true;
+    } else if (ours && game) {
+      byId('title').textContent = `Тебя зовут в «${game}»`;
+      byId('text').textContent = 'Поставь «Симонку и Ко», вернись сюда и нажми «Открыть карту». Уже стоит — нажимай сразу.';
+      byId('card').hidden = false;
+      byId('card').href = `intent://simonka.ru/#${code}#Intent;scheme=https;package=com.simonka.partygames;S.browser_fallback_url=${encodeURIComponent(byId('store').href)};end`;
+    }
+  };
+  show();
+  // Второй код в той же вкладке меняет только часть после #.
+  addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>
