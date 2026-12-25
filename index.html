@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Симонка и Ко</title>
 <link rel="icon" href="icon.png">
 <style>
@@ -28,38 +28,95 @@
 <body>
 <div class="top"></div>
 <main>
-  <img src="icon.png" width="104" height="104" alt="">
+  <!-- Картинка вшита: приходит вместе со словами, а не вторым запросом. -->
+  <img src="data:image/webp;base64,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" width="104" height="104" alt="">
   <h1 id="title">Симонка и Ко</h1>
   <p id="text">Игры для компании: «Шпион» и «Мест нет».</p>
   <a id="store" class="fill" href="https://www.rustore.ru/catalog/app/com.simonka.partygames">Поставить из RuStore</a>
   <a id="card" class="out" hidden>Открыть карту</a>
 </main>
 <script>
-  // Личный код стоит после # и на сайт не уходит: браузер эту часть адреса не отправляет. Формат —
-  // docs/features/spy/qr/contract.md, страница — docs/architecture/code-page.md.
+  // Код стоит после # и на сайт не уходит: браузер эту часть адреса не отправляет. Личный код —
+  // docs/features/spy/qr/contract.md, приглашение — docs/features/invite/code/contract.md, страница —
+  // docs/architecture/code-page.md.
   const byId = (id) => document.getElementById(id);
+  // Экран приложения pack по адресу address; приложения нет — браузер открывает fallback.
+  const intent = (address, pack, fallback) =>
+    `intent://${address}#Intent;scheme=https;package=${pack};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+  // Открывала ли эта страница уже что-нибудь сама; хранилище в браузере закрыто — считаем, что нет.
+  const opened = () => {
+    try {
+      const was = localStorage.getItem('opened');
+      localStorage.setItem('opened', '1');
+      return was !== null;
+    } catch {
+      return false;
+    }
+  };
+  // Пока браузер пробует открыть приложение, код ждёт в памяти вкладки: в обратном адресе он ушёл бы вместе с
+  // просьбой открыть магазин. Память закрыта — сама страница ничего не открывает.
+  const here = `${location.origin}${location.pathname}#~`;
+  const keep = (code) => {
+    try {
+      sessionStorage.setItem('code', code);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const kept = () => {
+    try {
+      return sessionStorage.getItem('code') ?? '';
+    } catch {
+      return '';
+    }
+  };
+  // «#~»: на телефоне нет того, что открывали, браузер вернулся сюда.
+  const back = location.hash === '#~';
+  const hash = back ? kept() : location.hash;
+  const restore = () => history.replaceState(null, '', hash || location.pathname);
+  if (back) restore();
   const show = () => {
-    const code = location.hash.slice(1);
+    const code = hash.slice(1);
     // Только знаки кода: лишнее в адресе не должно попасть в намерение Android.
     const ours = /^[0-9A-Z$*+\-./:]{6,}$/.test(code);
     // Первые знаки — метка игры.
-    const game = { '+MB': 'Шпиона', '5NB': 'Мест нет' }[code.slice(0, 3)];
+    const game = ours && { '+MB': 'Шпиона', '5NB': 'Мест нет' }[code.slice(0, 3)];
+    const invite = /^i\d+-[0-9a-f]{16}$/.test(code);
     // iPad называет себя Mac, выдаёт его сенсорный экран.
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
     if (ios) {
       byId('title').textContent = 'На iPhone игры пока нет';
-      byId('text').textContent = 'Играть всё равно можно: скажи ведущему, что ты без телефона, и посмотри карту на общем.';
+      byId('text').textContent = game
+        ? 'Играть всё равно можно: скажи ведущему, что ты без телефона, и посмотри карту на общем.'
+        : 'Она есть на Android, и одного телефона с игрой хватает на всю компанию.';
       byId('store').hidden = true;
-    } else if (ours && game) {
+      return;
+    }
+    if (game) {
       byId('title').textContent = `Тебя зовут в «${game}»`;
       byId('text').textContent = 'Поставь «Симонку и Ко», вернись сюда и нажми «Открыть карту». Уже стоит — нажимай сразу.';
       byId('card').hidden = false;
-      byId('card').href = `intent://simonka.ru/#${code}#Intent;scheme=https;package=com.simonka.partygames;S.browser_fallback_url=${encodeURIComponent(byId('store').href)};end`;
+      byId('card').href = intent(`simonka.ru/${hash}`, 'com.simonka.partygames', byId('store').href);
+    } else if (invite) {
+      byId('text').textContent = 'Поставь игру и отсканируй этот код ещё раз: вы оба выберете себе подарок.';
+    }
+    // Сначала сам открывается RuStore. Второй скан привёл сюда же — игра, скорее всего, уже стоит, а камера её не
+    // узнала: открывается игра. Нет ни того ни другого — остаётся эта страница. Встроенный в приложение браузер (wv)
+    // таких ссылок не знает и показал бы ошибку.
+    const android = /Android/.test(navigator.userAgent) && !/; wv\)/.test(navigator.userAgent);
+    if ((game || invite) && android && !back && keep(hash)) {
+      location.href = opened()
+        ? intent(`simonka.ru/${hash}`, 'com.simonka.partygames', here)
+        : intent('www.rustore.ru/catalog/app/com.simonka.partygames', 'ru.vk.store', here);
     }
   };
   show();
-  // Второй код в той же вкладке меняет только часть после #.
-  addEventListener('hashchange', () => location.reload());
+  // Второй код в той же вкладке меняет только часть после #. Вернулись без магазина — страница уже на месте.
+  addEventListener('hashchange', () => {
+    if (location.hash === '#~') restore();
+    else location.reload();
+  });
 </script>
 </body>
 </html>
